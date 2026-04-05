@@ -1,0 +1,58 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+gopay-server
+gopay-cardtool
+
+# Go workspace
+go.work
+go.work.sum
+
+# Dependencies
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# SoftHSM2 tokens (dev)
+tokens/
+
+# Node (admin dashboard)
+web/admin/node_modules/
+web/admin/.next/
+web/admin/out/
+
+# React Native (companion app)
+app/node_modules/
+
+# Android POS
+pos/.gradle/
+pos/build/
+pos/app/build/
+pos/local.properties
+
+# Binaries
+/gopay-server
+/gopay-cardtool
+
+# Test coverage
+coverage.out
+coverage.html

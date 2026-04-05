@@ -1,0 +1,9 @@
+DROP INDEX IF EXISTS idx_fraud_alerts_open;
+DROP INDEX IF EXISTS idx_fraud_alerts_created_at;
+DROP INDEX IF EXISTS idx_fraud_alerts_merchant_id;
+DROP INDEX IF EXISTS idx_fraud_alerts_terminal_id;
+DROP INDEX IF EXISTS idx_fraud_alerts_card_uid;
+DROP INDEX IF EXISTS idx_fraud_alerts_severity;
+DROP INDEX IF EXISTS idx_fraud_alerts_type;
+DROP INDEX IF EXISTS idx_fraud_alerts_status;
+DROP TABLE IF EXISTS fraud_alerts;
