@@ -1,0 +1,146 @@
+{
+  "uid": "gopay-ops-overview",
+  "title": "GoPay — Operations Overview",
+  "tags": ["gopay"],
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP Request Rate",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(gopay_http_requests_total[5m])) by (method)",
+          "legendFormat": "{{method}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP Latency p95",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(gopay_http_request_duration_seconds_bucket[5m])) by (le, path))",
+          "legendFormat": "{{path}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Transactions / min",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(gopay_transactions_total[5m])) * 60"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Sync Success Rate",
+      "type": "gauge",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(gopay_sync_requests_total{result=\"success\"}[5m])) / sum(rate(gopay_sync_requests_total[5m])) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "steps": [
+              { "color": "red", "value": 0 },
+              { "color": "yellow", "value": 90 },
+              { "color": "green", "value": 99 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Sync Latency p99",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(gopay_sync_duration_seconds_bucket[5m])) by (le))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s" }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Active Entities",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 8 },
+      "targets": [
+        { "expr": "gopay_active_cards_count", "legendFormat": "Cards" },
+        { "expr": "gopay_active_merchants_count", "legendFormat": "Merchants" },
+        { "expr": "gopay_active_terminals_count", "legendFormat": "Terminals" },
+        { "expr": "gopay_active_agents_count", "legendFormat": "Agents" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Sync Transactions",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "targets": [
+        { "expr": "rate(gopay_sync_transactions_accepted_total[5m]) * 60", "legendFormat": "Accepted/min" },
+        { "expr": "rate(gopay_sync_transactions_rejected_total[5m]) * 60", "legendFormat": "Rejected/min" },
+        { "expr": "rate(gopay_sync_transactions_duplicate_total[5m]) * 60", "legendFormat": "Duplicate/min" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Job Queue Depth",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "targets": [
+        {
+          "expr": "gopay_job_queue_depth",
+          "legendFormat": "{{job_type}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Blacklist Cache Hit Rate",
+      "type": "gauge",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 20 },
+      "targets": [
+        {
+          "expr": "rate(gopay_blacklist_cache_hits_total[5m]) / (rate(gopay_blacklist_cache_hits_total[5m]) + rate(gopay_blacklist_cache_misses_total[5m])) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "percent", "min": 0, "max": 100 }
+      }
+    },
+    {
+      "id": 10,
+      "title": "HTTP Error Rate (4xx+5xx)",
+      "type": "timeseries",
+      "gridPos": { "h": 4, "w": 18, "x": 6, "y": 20 },
+      "targets": [
+        {
+          "expr": "sum(rate(gopay_http_requests_total{status=~\"4..|5..\"}[5m])) by (status)",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39
+}

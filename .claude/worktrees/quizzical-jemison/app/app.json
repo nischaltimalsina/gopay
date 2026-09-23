@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "GoPay",
+    "slug": "gopay-companion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "scheme": "gopay",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F172A"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.doqett.gopay"
+    },
+    "plugins": [
+      ["expo-router", { "root": "src/app" }],
+      "expo-secure-store",
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcTechRequest": ["Ndef", "IsoDep"],
+          "selectIdentifiers": ["475059"]
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow GoPay to use Face ID for app lock."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow GoPay to access your location to find nearby top-up agents."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

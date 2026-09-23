@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Users/nischaltimalsina/Documents/Doqett/go-payment/.claude/worktrees/quizzical-jemison log --oneline)"
+    ]
+  }
+}
